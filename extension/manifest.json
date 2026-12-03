@@ -16,6 +16,12 @@
       "js": ["content.js"],
       "run_at": "document_start",
       "all_frames": true
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["youtube.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ]
 }

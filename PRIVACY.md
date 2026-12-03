@@ -14,6 +14,14 @@ anti-adblock loader. When it finds that loader, it switches off the loader tag a
 watchdog tag. It reads nothing else on the page: no text, no form fields, no cookies and no
 browsing history. On pages without Ad-Shield it stops watching as soon as the page has loaded.
 
+On `www.youtube.com` it injects a second script, into the page itself. While a video has not
+started, that script looks at the first bytes of each reply of the video stream, to see whether
+YouTube orders the player to wait, and at the player's own data about the video, to see whether
+ads are planned for its start. When the player is held back for ads that a blocker removed, the
+script tells the player to load the video again. The request for that is the player's own: it
+goes to YouTube as always, with its playback parameters changed. The script reads nothing else,
+stores nothing and sends nothing anywhere.
+
 ## Why it asks for access to all sites
 
 Ad-Shield is embedded on many unrelated websites and has to be stopped before the page's own

@@ -52,7 +52,10 @@ Before a release pull request, build the package and test exactly what ships:
 npm run build
 mkdir -p dist/unpacked && unzip -o -q dist/mysttic-adblock-enjoyer-*.zip -d dist/unpacked
 npm run e2e -- --ext dist/unpacked
+npm run e2e:youtube -- --ext dist/unpacked
 ```
+
+### Ad-Shield
 
 The test needs Chrome and a file `e2e.local.txt` in the repository root with one page URL per
 line. That file is not committed. Use pages that run the Ad-Shield loader.
@@ -71,8 +74,24 @@ Exit code 0 means every page passed. Code 1 means the wall got through. Code 2 m
 control run showed no wall, so the result proves nothing: the pages changed or dropped
 Ad-Shield, and the list needs other pages.
 
-Browser profiles are kept in the system temp folder under `mae-browser-profiles` and can be
-deleted at any time.
+### YouTube
+
+The test needs Chrome, and no account. It emulates an ad blocker that takes the ads out of the
+player's data, then opens two well-known music videos, or the two video ids given on the
+command line:
+
+| Run | Expectation |
+| --- | --- |
+| No extension, blocker emulated | YouTube orders a wait and the video does not start. This proves the videos still test something. |
+| Extension, blocker emulated | The video starts within 5 seconds: in a new tab, after a click and in a playlist, which stays in place. |
+| Extension, no blocker | The extension does not load the video again, and the ads play. |
+
+The exit codes mean the same as above. Code 2 here means that YouTube did not hold the videos
+back, so the run needs other videos. Where YouTube shows its cookie dialog, the test declines
+it in its browser profile.
+
+Both tests keep their browser profiles in the system temp folder under `mae-browser-profiles`.
+They can be deleted at any time.
 
 ## One-time setup
 
@@ -135,6 +154,25 @@ Ad-Shield updates its loader from time to time. If the wall comes back:
    the loader attributes and the watchdog into readable code without running them.
 2. Adjust the signature in `extension/content.js` (`DECODER`, `isLoader`, `isWatchdog`).
 3. Add a line under `Unreleased` in `CHANGELOG.md`, run the release gate, then release.
+
+## When YouTube changes
+
+The YouTube part depends on two things that YouTube can change at any time. If videos start
+with the wait again, or `npm run e2e:youtube` fails:
+
+1. Check that the order to wait still looks the same. `orderedWait` in `extension/youtube.js`
+   reads it: a reply of about 105 bytes with a context update for ads (part 57), a wait in the
+   next-request policy (part 35) and no media.
+2. Check that the player parameters in `PARAMS` still get a stream without an ad break.
+   uBlock Origin keeps its current choices in `filters/quick-fixes.txt` of
+   [uAssets](https://github.com/uBlockOrigin/uAssets), in the rules that set `params` on the
+   player's request.
+3. Add a line under `Unreleased` in `CHANGELOG.md`, run the release gate, then release.
+
+The release gate only emulates a blocker. A real one also loads held-back videos again on its
+own and hooks the same page functions as the extension, so before a release also check by hand
+in a browser profile with uBlock Origin: open a video in a new tab, then click through a few
+from the home page. Each should start within two or three seconds.
 
 ## Optional word check
 
