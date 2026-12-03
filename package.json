@@ -11,6 +11,7 @@
     "check": "node scripts/check.js",
     "build": "node scripts/version.mjs check && node scripts/build.js",
     "e2e": "node tools/e2e.js",
+    "e2e:youtube": "node tools/youtube-check.js",
     "assets": "node tools/render-assets.js",
     "release:check": "node scripts/version.mjs check"
   },
