@@ -10,6 +10,14 @@ into `main`.
 
 ## [Unreleased]
 
+### Added
+
+- On YouTube, a video whose ads were blocked no longer starts with the wait that
+  its stream orders, often ten seconds or more. The player is told to load the
+  video again with parameters that carry no ad break, so it starts at once.
+- That part does nothing while the player has ads to show at the start, and it
+  pauses for ten minutes when a video that was loaded again is still held back.
+
 ## [1.1.0] - 2026-11-24
 
 The first release: the Ad-Shield wall is stopped before it starts, on any site
