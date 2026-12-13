@@ -10,6 +10,11 @@ into `main`.
 
 ## [Unreleased]
 
+### Changed
+
+- Releases sign in to the Chrome Web Store without a key, through Workload
+  Identity Federation from GitHub Actions.
+
 ## [1.2.0] - 2026-12-13
 
 The first version in the Chrome Web Store, under a new name, and the YouTube
@@ -43,6 +48,6 @@ that uses the current Ad-Shield loader.
 - No network rules, no background page and no data collection.
 - English and Polish name and description.
 
-[Unreleased]: https://github.com/Mysttic/mysttic-adblock-enjoyer/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/Mysttic/mysttic-adblock-enjoyer/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/Mysttic/mysttic-adblock-enjoyer/releases/tag/v1.1.0
+[Unreleased]: https://github.com/Mysttic/mysttic-blocker-helper/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Mysttic/mysttic-blocker-helper/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/Mysttic/mysttic-blocker-helper/releases/tag/v1.1.0

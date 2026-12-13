@@ -5,7 +5,7 @@
   "description": "Browser extension that defuses the Ad-Shield anti-adblock wall.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mysttic/mysttic-adblock-enjoyer.git"
+    "url": "git+https://github.com/Mysttic/mysttic-blocker-helper.git"
   },
   "scripts": {
     "check": "node scripts/check.js",

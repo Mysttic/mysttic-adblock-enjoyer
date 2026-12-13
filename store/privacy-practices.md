@@ -38,7 +38,7 @@ All code ships in the package. The extension loads no remote scripts and uses no
 The policy is [`PRIVACY.md`](../PRIVACY.md) in this repository. Paste its public address:
 
 ```
-https://github.com/Mysttic/mysttic-adblock-enjoyer/blob/main/PRIVACY.md
+https://github.com/Mysttic/mysttic-blocker-helper/blob/main/PRIVACY.md
 ```
 
 The address opens without signing in only while the repository is public. Check that before
