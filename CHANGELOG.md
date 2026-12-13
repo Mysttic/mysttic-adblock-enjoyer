@@ -1,6 +1,6 @@
 # Changelog
 
-Everything worth knowing about each release of Mysttic Adblock Enjoyer. The format
+Everything worth knowing about each release of Mysttic Blocker Helper. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 numbering follows [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -10,6 +10,11 @@ into `main`.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
+The first version in the Chrome Web Store, under a new name, and the YouTube
+wait is gone too.
+
 ### Added
 
 - On YouTube, a video whose ads were blocked no longer starts with the wait that
@@ -17,6 +22,11 @@ into `main`.
   video again with parameters that carry no ad break, so it starts at once.
 - That part does nothing while the player has ads to show at the start, and it
   pauses for ten minutes when a video that was loaded again is still held back.
+
+### Changed
+
+- Renamed to Mysttic Blocker Helper for the Chrome Web Store, so the name no
+  longer carries the word "Adblock".
 
 ## [1.1.0] - 2026-11-24
 
@@ -33,5 +43,6 @@ that uses the current Ad-Shield loader.
 - No network rules, no background page and no data collection.
 - English and Polish name and description.
 
-[Unreleased]: https://github.com/Mysttic/mysttic-adblock-enjoyer/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Mysttic/mysttic-adblock-enjoyer/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Mysttic/mysttic-adblock-enjoyer/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Mysttic/mysttic-adblock-enjoyer/releases/tag/v1.1.0

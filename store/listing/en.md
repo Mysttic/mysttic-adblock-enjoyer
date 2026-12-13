@@ -7,7 +7,7 @@ Copy each block into the matching field of the Store listing tab.
 Taken from the package (`_locales/en/messages.json`).
 
 ```
-Mysttic Adblock Enjoyer
+Mysttic Blocker Helper
 ```
 
 ## Summary
@@ -35,7 +35,7 @@ English
 ```
 Some websites use Ad-Shield to detect ad blockers. When its check trips, the page goes blank, a dialog says "Please allow ads on this site. Click OK to learn more.", and you are reloaded or sent to an error-report.com page. It can happen even when your blocker did nothing wrong: a single anti-popup filter is enough to trip it.
 
-Mysttic Adblock Enjoyer stops that wall before it starts. It also takes away the wait in front of YouTube videos that appears when a blocker has removed their ads.
+Mysttic Blocker Helper stops that wall before it starts. It also takes away the wait in front of YouTube videos that appears when a blocker has removed their ads.
 
 HOW IT WORKS
 • It recognises the two Ad-Shield tags, the loader and its watchdog, by their code signature while the page is still loading.

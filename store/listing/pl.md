@@ -8,7 +8,7 @@ language to Polish.
 Taken from the package (`_locales/pl/messages.json`).
 
 ```
-Mysttic Adblock Enjoyer
+Mysttic Blocker Helper
 ```
 
 ## Summary
@@ -24,7 +24,7 @@ Rozbraja ścianę anti-adblock Ad-Shield („Please allow ads on this site”), 
 ```
 Część stron używa Ad-Shield do wykrywania adblocków. Gdy jego kontrola zadziała, strona robi się pusta, pojawia się komunikat „Please allow ads on this site. Click OK to learn more.”, a potem następuje przeładowanie albo przekierowanie na error-report.com. Zdarza się to nawet wtedy, gdy adblock niczego nie zepsuł: wystarczy jeden filtr przeciw wyskakującym oknom.
 
-Mysttic Adblock Enjoyer zatrzymuje tę ścianę, zanim się pojawi. Usuwa też czekanie przed filmami na YouTube, które pojawia się, gdy adblock wytnie z nich reklamy.
+Mysttic Blocker Helper zatrzymuje tę ścianę, zanim się pojawi. Usuwa też czekanie przed filmami na YouTube, które pojawia się, gdy adblock wytnie z nich reklamy.
 
 JAK TO DZIAŁA
 • Rozpoznaje dwa tagi Ad-Shield, loader i jego watchdoga, po sygnaturze kodu, jeszcze w trakcie ładowania strony.
