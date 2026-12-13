@@ -1,4 +1,4 @@
-# Mysttic Adblock Enjoyer
+# Mysttic Blocker Helper
 
 A Manifest V3 browser extension that takes away two things sites do to people who use an ad
 blocker:

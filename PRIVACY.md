@@ -1,6 +1,6 @@
 # Privacy policy
 
-Mysttic Adblock Enjoyer does not collect, store, transmit or sell any data.
+Mysttic Blocker Helper does not collect, store, transmit or sell any data.
 
 - It has no server, no analytics, no ads and no accounts.
 - It makes no network requests of its own.
