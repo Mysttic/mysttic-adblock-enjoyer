@@ -1,6 +1,6 @@
 {
   "name": "mysttic-adblock-enjoyer",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Browser extension that defuses the Ad-Shield anti-adblock wall.",
   "repository": {
@@ -11,6 +11,7 @@
     "check": "node scripts/check.js",
     "build": "node scripts/version.mjs check && node scripts/build.js",
     "e2e": "node tools/e2e.js",
+    "e2e:youtube": "node tools/youtube-check.js",
     "assets": "node tools/render-assets.js",
     "release:check": "node scripts/version.mjs check"
   },

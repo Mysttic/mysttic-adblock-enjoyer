@@ -1,10 +1,10 @@
 # Version
 
-1.1.0
+1.2.0
 
 ---
 
-The release number of Mysttic Adblock Enjoyer, and the single source of truth for
+The release number of Mysttic Blocker Helper, and the single source of truth for
 it. `package.json` and `extension/manifest.json` repeat it, and
 `node scripts/version.mjs check` fails when either of them disagrees.
 
