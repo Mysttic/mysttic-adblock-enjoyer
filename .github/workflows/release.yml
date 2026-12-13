@@ -46,6 +46,7 @@ jobs:
       tag: ${{ steps.decide.outputs.tag }}
       publishing: ${{ steps.decide.outputs.publishing }}
       store: ${{ steps.store.outputs.configured }}
+      wif: ${{ steps.store.outputs.wif }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -95,18 +96,30 @@ jobs:
         if: steps.decide.outputs.publishing == 'true'
         env:
           CWS_SERVICE_ACCOUNT_KEY: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
+          # Keyless sign-in through Workload Identity Federation. Repository
+          # variables: neither value is confidential.
+          CWS_WIF_PROVIDER: ${{ vars.CWS_WIF_PROVIDER }}
+          CWS_SERVICE_ACCOUNT: ${{ vars.CWS_SERVICE_ACCOUNT }}
           # Secrets, or repository variables: the IDs are not confidential.
           CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID || vars.CWS_PUBLISHER_ID }}
           CWS_ITEM_ID: ${{ secrets.CWS_ITEM_ID || vars.CWS_ITEM_ID }}
         run: |
           set -uo pipefail
           missing=""
-          [ -n "${CWS_SERVICE_ACCOUNT_KEY:-}" ] || missing="$missing CWS_SERVICE_ACCOUNT_KEY,"
+          # Either sign-in will do: the provider and its service account, or a JSON key.
+          if [ -n "${CWS_WIF_PROVIDER:-}${CWS_SERVICE_ACCOUNT:-}" ]; then
+            [ -n "${CWS_WIF_PROVIDER:-}" ] || missing="$missing CWS_WIF_PROVIDER,"
+            [ -n "${CWS_SERVICE_ACCOUNT:-}" ] || missing="$missing CWS_SERVICE_ACCOUNT,"
+            echo "wif=true" >> "$GITHUB_OUTPUT"
+          else
+            [ -n "${CWS_SERVICE_ACCOUNT_KEY:-}" ] || missing="$missing CWS_SERVICE_ACCOUNT_KEY (or CWS_WIF_PROVIDER and CWS_SERVICE_ACCOUNT),"
+            echo "wif=false" >> "$GITHUB_OUTPUT"
+          fi
           [ -n "${CWS_PUBLISHER_ID:-}" ] || missing="$missing CWS_PUBLISHER_ID,"
           [ -n "${CWS_ITEM_ID:-}" ] || missing="$missing CWS_ITEM_ID,"
           if [ -z "$missing" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
-          elif [ -z "${CWS_SERVICE_ACCOUNT_KEY:-}${CWS_PUBLISHER_ID:-}${CWS_ITEM_ID:-}" ]; then
+          elif [ -z "${CWS_SERVICE_ACCOUNT_KEY:-}${CWS_WIF_PROVIDER:-}${CWS_SERVICE_ACCOUNT:-}${CWS_PUBLISHER_ID:-}${CWS_ITEM_ID:-}" ]; then
             echo "::notice::Chrome Web Store access is not configured. The package will be attached to the GitHub release for an upload by hand; see Chrome Web Store access in docs/RELEASING.md."
             echo "configured=false" >> "$GITHUB_OUTPUT"
           else
@@ -120,6 +133,10 @@ jobs:
     if: needs.version.outputs.publishing == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
+      # GitHub's OIDC token, traded for a short-lived Google access token.
+      id-token: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
       TAG: ${{ needs.version.outputs.tag }}
@@ -139,9 +156,23 @@ jobs:
       # and the run can be repeated. A version the store already holds is
       # skipped, which keeps a repeat after a later failure from touching the
       # store again. The store publishes the version once its review passes.
+      # No key exists: the service account is impersonated for one hour
+      # through Workload Identity Federation, which trusts this repository only.
+      - name: Sign in to Google
+        id: google
+        if: env.STORE == 'true' && needs.version.outputs.wif == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.CWS_WIF_PROVIDER }}
+          service_account: ${{ vars.CWS_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+
       - name: Submit to the Chrome Web Store
         if: env.STORE == 'true'
         env:
+          CWS_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
           CWS_SERVICE_ACCOUNT_KEY: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
           CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID || vars.CWS_PUBLISHER_ID }}
         run: node scripts/chrome-web-store.mjs publish "$PACKAGE"

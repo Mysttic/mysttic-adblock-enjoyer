@@ -116,25 +116,40 @@ The store API cannot create an item, so the first version is uploaded in the das
 
 ### Chrome Web Store access
 
-The workflow signs in to the Chrome Web Store API as a Google Cloud service account.
+The workflow signs in to the Chrome Web Store API as a Google Cloud service account. It uses
+no key: GitHub's OIDC token is traded for a one-hour access token through Workload Identity
+Federation, which trusts this repository only (by its numeric ID, so a rename does not break
+it). The Mysttic Google Cloud organization forbids service account keys anyway.
 
-1. In the [Google Cloud console](https://console.cloud.google.com/), create a project (or pick
-   one) and enable the **Chrome Web Store API**.
-2. Create a service account in that project, then a JSON key for it.
-3. In the Developer Dashboard, **Account**: add the service account's e-mail address. A
-   publisher can have one service account, so a publisher that already releases another
-   extension this way reuses the same key.
-4. In this repository, *Settings, Secrets and variables, Actions*:
-   - the secret `CWS_SERVICE_ACCOUNT_KEY` holding the whole JSON key,
-   - `CWS_PUBLISHER_ID`, the publisher ID from the Developer Dashboard (**Publisher**,
-     **Settings**),
+Current setup, in the project `My First Project` (`project-70f2332d-da53-4ba0-bca`):
+
+- **Chrome Web Store API** and **IAM Service Account Credentials API** are enabled.
+- Service account `chrome-web-store@project-70f2332d-da53-4ba0-bca.iam.gserviceaccount.com`,
+  with no project roles.
+- Workload identity pool `github`, OIDC provider `blocker-helper` for
+  `https://token.actions.githubusercontent.com`, mapping `google.subject=assertion.sub` and
+  `attribute.repository_id=assertion.repository_id`, condition
+  `assertion.repository_id == '1470589644'`.
+- On the service account, `roles/iam.workloadIdentityUser` for
+  `principalSet://iam.googleapis.com/projects/544578649850/locations/global/workloadIdentityPools/github/attribute.repository_id/1470589644`.
+
+Still needed by hand:
+
+1. In the Developer Dashboard, **Account**: add the service account's e-mail address. A
+   publisher can have one service account.
+2. In this repository, *Settings, Secrets and variables, Actions, Variables*:
+   - `CWS_WIF_PROVIDER`:
+     `projects/544578649850/locations/global/workloadIdentityPools/github/providers/blocker-helper`
+   - `CWS_SERVICE_ACCOUNT`: the service account's e-mail address,
+   - `CWS_PUBLISHER_ID`, the publisher ID from the Developer Dashboard (**Account**),
    - `CWS_ITEM_ID`, the 32-character ID from the item's **Package** tab.
 
-   The two IDs are not confidential and can be repository variables instead of secrets.
+A JSON key in the secret `CWS_SERVICE_ACCOUNT_KEY` still works in place of the two
+federation variables, for a publisher whose organization allows keys.
 
 Releases go out from `main` only: a manual run of **Release** on another branch stops at once.
 
-With none of the three set, the release skips the store and attaches the package to the GitHub
+With none of them set, the release skips the store and attaches the package to the GitHub
 release. With only some of them set it stops in its first job, before anything is built. The
 API publishes with the visibility saved in the dashboard: after changing it there, publish
 once by hand before the next release.

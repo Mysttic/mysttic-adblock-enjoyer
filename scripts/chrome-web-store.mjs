@@ -15,8 +15,12 @@
  * Developer Dashboard, which is also where the item ID comes from.
  *
  * Credentials come from the environment and are never printed:
- *   CWS_SERVICE_ACCOUNT_KEY  JSON key of the service account added to the
- *                            publisher in the Developer Dashboard (Account)
+ *   CWS_ACCESS_TOKEN         an access token of the service account added to
+ *                            the publisher in the Developer Dashboard (Account),
+ *                            with the chromewebstore scope. The release workflow
+ *                            gets it through Workload Identity Federation, so no
+ *                            key exists. Used when set.
+ *   CWS_SERVICE_ACCOUNT_KEY  otherwise: the JSON key of that service account
  *   CWS_PUBLISHER_ID         Developer Dashboard, Publisher, Settings
  *   CWS_ITEM_ID              the extension's 32-character store ID
  * CWS_API_BASE, CWS_TOKEN_URL and CWS_POLL_INTERVAL_MS exist for tests.
@@ -74,6 +78,8 @@ const describe = (body) =>
 
 /** Signs a JWT with the service account's key and trades it for an access token. */
 const accessToken = async () => {
+  const given = process.env.CWS_ACCESS_TOKEN?.trim();
+  if (given) return given;
   let key;
   try {
     key = JSON.parse(requireEnv('CWS_SERVICE_ACCOUNT_KEY'));
